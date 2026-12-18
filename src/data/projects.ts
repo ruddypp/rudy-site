@@ -9,48 +9,12 @@ export interface ProjectItem {
 
 export const projects: ProjectItem[] = [
   {
-    title: "Stem Cell Malaysia",
-    description:
-      "Patient-focused regenerative medicine website with treatment guides, educational resources, and search-ready content for visitors in Malaysia.",
-    stack: ["Next.js", "TypeScript", "React", "Tailwind CSS"],
-    image: "/projects/stem-cell-malaysia-home.webp",
-    href: "https://advancestemcell.com/",
-    kind: "Live Preview",
-  },
-  {
-    title: "Heaven KL Local Spa",
-    description:
-      "Premium local-spa website with service, location, pricing, booking, FAQ, and editorial journeys for Kuala Lumpur, Selangor, and Johor Bahru.",
-    stack: ["Next.js", "TypeScript", "React", "Tailwind CSS"],
-    image: "/projects/heaven-kl-local-spa-home.webp",
-    href: "https://heavenlocalmassage.com/",
-    kind: "Live Preview",
-  },
-  {
-    title: "Mysaloon",
-    description:
-      "Editorial salon website for hair, nail, beauty, and spa services, with service menus, transparent pricing, and WhatsApp appointment conversion.",
-    stack: ["Astro", "TypeScript", "Tailwind CSS"],
-    image: "/projects/mysaloon-home.webp",
-    href: "https://saloon-ebon-seven.vercel.app/",
-    kind: "Live Preview",
-  },
-  {
     title: "Indomesh Cipta Pratama",
     description:
       "Industrial company profile and CMS for wiremesh, conveyor, and custom fabrication, with product, media, client, and enquiry management.",
     stack: ["Laravel", "PHP", "Blade", "Tailwind CSS", "Alpine.js"],
     image: "/projects/indomesh-cipta-pratama-home.webp",
     href: "https://indomeshciptapratama.com/",
-    kind: "Live Preview",
-  },
-  {
-    title: "Dr. Soma Plastic Surgery",
-    description:
-      "Clinical aesthetics and plastic-surgery website for treatment discovery, specialist credentials, patient education, FAQs, and consultation conversion.",
-    stack: ["Next.js", "React", "SEO"],
-    image: "/projects/dr-soma-plastic-surgery-home.webp",
-    href: "https://drsomaplasticsurgery.com/",
     kind: "Live Preview",
   },
   {

@@ -5,7 +5,7 @@ export const SITE_URL = 'https://www.ruddypp.site'
 type Props = {
   title: string
   description: string
-  /** Path with leading slash, e.g. "/projects/mysaloon" */
+  /** Path with leading slash, e.g. "/projects/indomesh-cipta-pratama" */
   path: string
   image?: string
   type?: 'website' | 'article'
