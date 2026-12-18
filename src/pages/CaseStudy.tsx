@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
-import Navbar from '../components/ui/Navbar'
-import Footer from '../components/ui/Footer'
+import Layout from '../components/site/Layout'
+import WorkCard from '../components/site/WorkCard'
+import Roll from '../components/site/Roll'
 import Seo, { SITE_URL } from '../components/seo/Seo'
 import { caseStudyBySlug } from '../data/caseStudies'
 import { projects } from '../data/projects'
@@ -12,6 +13,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
   if (!study) return null
 
   const path = `/projects/${study.slug}`
+  const more = projects.filter((p) => p.title !== study.project).slice(0, 3)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -23,14 +25,14 @@ export default function CaseStudy({ slug }: { slug: string }) {
         author: { '@type': 'Person', name: 'Rudy Paningal', url: `${SITE_URL}/` },
         publisher: { '@type': 'Person', name: 'Rudy Paningal', url: `${SITE_URL}/` },
         mainEntityOfPage: `${SITE_URL}${path}`,
-        image: project ? `${SITE_URL}${project.image}` : undefined,
+        image: project?.image ? `${SITE_URL}${project.image}` : undefined,
         inLanguage: 'en',
       },
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE_URL}/#projects` },
+          { '@type': 'ListItem', position: 2, name: 'Works', item: `${SITE_URL}/#works` },
           { '@type': 'ListItem', position: 3, name: study.project, item: `${SITE_URL}${path}` },
         ],
       },
@@ -38,7 +40,7 @@ export default function CaseStudy({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="relative min-h-screen font-sans bg-background text-foreground transition-colors duration-300">
+    <Layout active="works">
       <Seo
         title={study.metaTitle}
         description={study.metaDescription}
@@ -48,102 +50,89 @@ export default function CaseStudy({ slug }: { slug: string }) {
         jsonLd={jsonLd}
       />
 
-      <div className="relative z-10 flex flex-col gap-8 pb-6">
-        <Navbar />
+      <div className="project-head">
+        <nav aria-label="Breadcrumb">
+          <ol className="crumbs">
+            <li><Link to="/">Home</Link></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/#works">Works</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">{study.project}</li>
+          </ol>
+        </nav>
+        <h1>{study.project}</h1>
+      </div>
 
-        <article className="container mx-auto px-6 max-w-3xl">
-          <nav aria-label="Breadcrumb" className="text-sm font-semibold text-brand-navy/60 dark:text-white/60">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li><Link to="/" className="hover:text-brand-purple transition-colors">Home</Link></li>
-              <li aria-hidden="true">/</li>
-              <li><Link to="/#projects" className="hover:text-brand-purple transition-colors">Work</Link></li>
-              <li aria-hidden="true">/</li>
-              <li className="text-brand-navy dark:text-white">{study.project}</li>
-            </ol>
-          </nav>
+      <article className="browser">
+        <div className="chrome" aria-hidden="true">
+          <span className="chrome__lights"><i /><i /><i /></span>
+          <span className="chrome__url">{project ? project.href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : study.slug}</span>
+          <span className="chrome__spacer" />
+        </div>
+        <div className="doc">
+          <div className="doc__intro">
+            <span className="tag"><small>01</small>Case study</span>
+            <h2>{study.metaTitle.split(' — ')[1] ?? study.metaTitle}</h2>
+            <p>{study.summary}</p>
+            <ul className="meta">
+              <li><span>Role</span>{study.role}</li>
+              <li><span>Year</span>{study.year}</li>
+              {project ? <li><span>Stack</span>{project.stack.join(', ')}</li> : null}
+            </ul>
+          </div>
 
-          <h1 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.15] tracking-tight text-brand-navy dark:text-white">
-            {study.project}
-          </h1>
-
-          <p className="mt-6 text-lg leading-relaxed text-brand-navy/80 dark:text-white/80">
-            {study.summary}
-          </p>
-
-          <dl className="mt-8 grid grid-cols-2 gap-4 rounded-[26px] border border-brand-purple/10 bg-[#fcfbff] dark:bg-slate-950/60 p-6 sm:grid-cols-3">
-            <div>
-              <dt className="text-xs font-bold uppercase tracking-[0.12em] text-brand-purple">Role</dt>
-              <dd className="mt-1 text-sm text-brand-navy dark:text-white">{study.role}</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-bold uppercase tracking-[0.12em] text-brand-purple">Year</dt>
-              <dd className="mt-1 text-sm text-brand-navy dark:text-white">{study.year}</dd>
-            </div>
-            {project ? (
-              <div className="col-span-2 sm:col-span-1">
-                <dt className="text-xs font-bold uppercase tracking-[0.12em] text-brand-purple">Stack</dt>
-                <dd className="mt-1 text-sm text-brand-navy dark:text-white">{project.stack.join(', ')}</dd>
-              </div>
-            ) : null}
-          </dl>
-
-          {project ? (
-            <img
-              src={project.image}
-              alt={`${study.project} homepage`}
-              width={1200}
-              height={750}
-              loading="lazy"
-              className="mt-10 w-full rounded-[26px] border border-brand-purple/10"
-            />
+          {project?.image ? (
+            <figure className="doc__shot" style={{ margin: 0 }}>
+              <img src={project.image} alt={`${study.project} homepage`} width={1200} height={500} loading="lazy" decoding="async" />
+            </figure>
           ) : null}
 
           {study.sections.map((section) => (
-            <section key={section.heading} className="mt-12">
-              <h2 className="text-2xl lg:text-3xl font-bold tracking-tight text-brand-navy dark:text-white">
-                {section.heading}
-              </h2>
-              {section.body.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)} className="mt-4 text-lg leading-relaxed text-brand-navy/80 dark:text-white/80">
-                  {paragraph}
-                </p>
-              ))}
+            <section className="doc__row" key={section.heading}>
+              <h3>{section.heading}</h3>
+              <div>
+                {section.body.map((paragraph) => (
+                  <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+                ))}
+              </div>
             </section>
           ))}
 
           {study.results.length > 0 ? (
-            <section className="mt-12">
-              <h2 className="text-2xl lg:text-3xl font-bold tracking-tight text-brand-navy dark:text-white">Results</h2>
-              <ul className="mt-4 space-y-3">
+            <section className="doc__row">
+              <h3>Results</h3>
+              <div>
                 {study.results.map((result) => (
-                  <li key={result} className="text-lg leading-relaxed text-brand-navy/80 dark:text-white/80">{result}</li>
+                  <p key={result}>{result}</p>
                 ))}
-              </ul>
+              </div>
             </section>
           ) : null}
 
-          <div className="mt-12 flex flex-wrap gap-4">
+          <div className="doc__cta">
             {project ? (
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-block rounded-full bg-brand-purple px-8 py-3 font-bold text-white transition-colors hover:bg-brand-purple/90"
-              >
-                Visit the live site
+              <a className="btn" href={project.href} target="_blank" rel="noopener">
+                <Roll text="Visit the live site" />
               </a>
             ) : null}
-            <Link
-              to="/#contact"
-              className="inline-block rounded-full border-2 border-brand-purple px-8 py-3 font-bold text-brand-purple transition-colors hover:bg-brand-purple hover:text-white"
-            >
-              Start a project like this
-            </Link>
+            <a className="btn btn--ghost" href="/#contact">
+              <Roll text="Start a project like this" />
+            </a>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <Footer />
-      </div>
-    </div>
+      <aside className="window" aria-label="More works">
+        <div className="window__bar">
+          <span className="chrome__lights" aria-hidden="true"><i /><i /><i /></span>
+          More works
+        </div>
+        <div className="window__frame">
+          {more.map((p) => (
+            <WorkCard key={p.title} project={p} showDescription={false} />
+          ))}
+        </div>
+      </aside>
+    </Layout>
   )
 }

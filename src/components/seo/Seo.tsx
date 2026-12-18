@@ -43,7 +43,7 @@ export default function Seo({
       <meta property="og:image" content={imageUrl} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content="Rudy Paningal, full stack developer and technical SEO specialist" />
+      <meta property="og:image:alt" content="Rudy Paningal, fullstack developer based in Depok, Indonesia" />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
