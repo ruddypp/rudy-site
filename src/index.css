@@ -203,6 +203,14 @@ main { flex: 1 0 auto; display: flex; flex-direction: column; }
   place-items: center;
 }
 .avatar img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+.avatar > img, .avatar__initials { transition: opacity .6s var(--ease-out); }
+/* 3D head: the canvas fills the slot; once loaded the tile fades away behind it */
+.avatar__3d { position: absolute; inset: 0; opacity: 0; transition: opacity .8s var(--ease-out); }
+.avatar__3d canvas { display: block; width: 100%; height: 100%; }
+.avatar { transition: background-color .6s, box-shadow .6s; }
+.avatar.is-3d { overflow: visible; background: transparent; box-shadow: none; }
+.avatar.is-3d .avatar__3d { opacity: 1; }
+.avatar.is-3d > img, .avatar.is-3d .avatar__initials { opacity: 0; }
 .avatar__initials { font-size: 64px; font-weight: 500; letter-spacing: -0.06em; color: rgba(0, 0, 0, .78); }
 .avatar--sm { border-radius: 50%; }
 .avatar--sm .avatar__initials { font-size: 15px; letter-spacing: -0.04em; }

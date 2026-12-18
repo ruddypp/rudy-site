@@ -202,7 +202,7 @@ export default function Hero() {
           </div>
           <div className="face">
             <div className="face__float">
-              <Avatar />
+              <Avatar model />
             </div>
           </div>
           <div className="hero__intro-wrap">

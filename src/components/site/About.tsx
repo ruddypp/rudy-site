@@ -14,7 +14,7 @@ export default function About() {
         About {profile.name}
       </h2>
       <div className="about-face" data-reveal>
-        <Avatar />
+        <Avatar model />
       </div>
       <p className="big-text" data-reveal>
         {headline}
