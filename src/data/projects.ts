@@ -2,12 +2,21 @@ export interface ProjectItem {
   title: string;
   description: string;
   stack: string[];
-  image: string;
+  /** Screenshot in public/projects. Without one the card shows a typographic tile. */
+  image?: string;
   href: string;
   kind: "Live Preview" | "GitHub Repo";
 }
 
 export const projects: ProjectItem[] = [
+  {
+    title: "Equipment Rental – Business Central",
+    description:
+      "Business Central AL extension with an equipment master, rental orders, release and return flow, automatic Sales Invoices, and a Rental Manager role center with an overdue returns list.",
+    stack: ["AL", "Dynamics 365 Business Central", "VS Code"],
+    href: "https://github.com/ruddypp/bc-equipment-rental",
+    kind: "GitHub Repo",
+  },
   {
     title: "Indomesh Cipta Pratama",
     description:
@@ -38,7 +47,7 @@ export const projects: ProjectItem[] = [
   {
     title: "Andelin",
     description:
-      "A platform for user booking and managing appointments for orderin web aplication, mobile, desktop aplication and admin panel with a clean and intuitive interface.",
+      "A platform for user booking and managing appointments for orderin web application, mobile, desktop application and admin panel with a clean and intuitive interface.",
     stack: ["Laravel", "Blade", "Bootstrap", "MySQL", "Midtrans"],
     image: "/projects/andelin-home.webp",
     href: "https://andelin.ruddypp.site",
