@@ -16,12 +16,15 @@
     <!-- Runs before first paint. `js` turns on scroll reveals; `intro` holds the
          home hero in its "loading" state so the prerendered HTML does not flash
          its final layout before the intro plays. The intro plays once per tab
-         session and never with reduced motion. The timeout is a safety net:
+         session and never with reduced motion. Both timeouts are safety nets:
          if the bundle fails to load, the page still shows everything. -->
     <script>
       (function () {
         var d = document.documentElement
         d.classList.add('js')
+        // If the app never hydrates (blocked or failed bundle), drop the reveal
+        // hiding so the prerendered content is still readable.
+        setTimeout(function () { if (!d.classList.contains('ready')) d.classList.remove('js') }, 6000)
         try {
           if (
             location.pathname === '/' &&

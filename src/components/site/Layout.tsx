@@ -20,6 +20,7 @@ export default function Layout({ children, active, trackSections }: Props) {
 
   // Scroll reveals: anything marked data-reveal fades up once it enters the view.
   useEffect(() => {
+    document.documentElement.classList.add('ready')
     const els = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)')
     if (!('IntersectionObserver' in window)) {
       els.forEach((el) => el.classList.add('is-in'))
